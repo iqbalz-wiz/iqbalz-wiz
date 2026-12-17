@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="254" viewBox="0 0 880 254" role="img" aria-labelledby="title description">
+  <title id="title">Iqbal Zafar</title>
+  <desc id="description">Software Development Engineer II at WizCommerce, building WizCRM. An animated signal travels from event capture to analytics to the product.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#0b1929"/>
+      <stop offset="1" stop-color="#14243a"/>
+    </linearGradient>
+    <linearGradient id="signal">
+      <stop stop-color="#4aa6d5" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#78dac4"/>
+      <stop offset="1" stop-color="#b4f8e4"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".76" cy=".47" r=".46">
+      <stop stop-color="#245678" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#102032" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame">
+      <rect x="1" y="1" width="878" height="252" rx="23"/>
+    </clipPath>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .stage { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; }
+    .signal { animation: transit 5s ease-in-out 3; }
+    @keyframes transit {
+      0%, 8% { stroke-dashoffset: 282; opacity: 0; }
+      23%, 67% { opacity: .95; }
+      81%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .signal { animation: none; } }
+  </style>
+
+  <g clip-path="url(#frame)">
+    <rect width="880" height="254" fill="url(#background)"/>
+    <rect width="880" height="254" fill="url(#halo)"/>
+    <path d="M514 0v254m42-254v254m42-254v254m42-254v254m42-254v254m42-254v254m42-254v254m42-254v254m42-254v254M496 34h384m-384 42h384m-384 42h384m-384 42h384m-384 42h384m-384 42h384" fill="none" stroke="#90c3dc" stroke-opacity=".08"/>
+    <path d="M0 253h880" stroke="#75d9c3" stroke-opacity=".25" stroke-width="3"/>
+  </g>
+
+  <rect x="1" y="1" width="878" height="252" rx="23" fill="none" stroke="#34455a"/>
+  <text x="42" y="65" font-size="21" font-weight="650" fill="#8ee6d0">Software Development Engineer II</text>
+  <text x="40" y="140" font-size="66" font-weight="720" letter-spacing="-2.8" fill="#f1f6fc">Iqbal Zafar</text>
+  <text x="43" y="186" font-size="25" fill="#b9cae1">Frontend at WizCommerce · WizCRM</text>
+
+  <g aria-hidden="true">
+    <path d="M558 158h43l41-54h56l41 54h57" fill="none" stroke="#4d829b" stroke-width="2.5" stroke-linejoin="round"/>
+    <path class="signal" d="M558 158h43l41-54h56l41 54h57" pathLength="282" fill="none" stroke="url(#signal)" stroke-width="4" stroke-linecap="round" stroke-dasharray="59 282" opacity="0"/>
+    <circle cx="558" cy="158" r="14" fill="#122a3b" stroke="#72d7c2" stroke-width="2"/>
+    <path d="M551 158h14m-7-7v14" stroke="#99ebd8" stroke-width="2" stroke-linecap="round"/>
+
+    <circle cx="670" cy="104" r="16" fill="#11283e" stroke="#80bbef" stroke-width="2"/>
+    <path d="M663 110v-5m7 5V98m7 12V95" stroke="#a5d3fc" stroke-width="2" stroke-linecap="round"/>
+
+    <circle cx="796" cy="158" r="14" fill="#122a3b" stroke="#72d7c2" stroke-width="2"/>
+    <path d="m790 158 4 4 8-8" fill="none" stroke="#99ebd8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <text class="stage" x="558" y="193" text-anchor="middle" font-size="15" fill="#b9cae1">Capture</text>
+    <text class="stage" x="670" y="73" text-anchor="middle" font-size="15" fill="#b9cae1">Analyze</text>
+    <text class="stage" x="796" y="193" text-anchor="middle" font-size="15" fill="#b9cae1">Act</text>
+  </g>
+</svg>

@@ -36,6 +36,9 @@ def render_activity(counts):
     recent = [counts[end - timedelta(days=offset)] for offset in range(29, -1, -1)]
     ceiling = max(4, ((max(recent) + 3) // 4) * 4)
     active = sum(count > 0 for count in recent)
+    active_label = "active day" if active == 1 else "active days"
+    total = sum(recent)
+    contribution_label = "contribution" if total == 1 else "contributions"
     first = end - timedelta(days=29)
     calendar_start = end - timedelta(days=(end.weekday() + 1) % 7 + 77)
     calendar_counts = [counts[day] for day in sorted(counts) if day >= calendar_start]
@@ -44,7 +47,7 @@ def render_activity(counts):
 
     svg = [f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 394" role="img" aria-labelledby="title details">
   <title id="title">GitHub activity for @iqbalz-wiz</title>
-  <desc id="details">{sum(recent)} contributions across {active} active days in the last 30 days. The chart below shows the last 12 calendar weeks.</desc>
+  <desc id="details">{total:,} {contribution_label} across {active} {active_label} in the last 30 days. The chart below shows the last 12 calendar weeks.</desc>
   <defs>
     <linearGradient id="bg" x2="1" y2="1">
       <stop stop-color="#102032"/><stop offset="1" stop-color="#111724"/>
@@ -65,7 +68,7 @@ def render_activity(counts):
   </style>
   <rect x="1" y="1" width="878" height="392" rx="23" fill="url(#bg)" stroke="#34455a"/>
   <text class="heading" x="32" y="41">Daily contributions</text>
-  <text x="848" y="41" text-anchor="end"><tspan class="metric">{sum(recent):,}</tspan> in 30 days · <tspan class="metric">{active}</tspan> active days</text>''']
+  <text x="848" y="41" text-anchor="end"><tspan class="metric">{total:,}</tspan> in 30 days · <tspan class="metric">{active}</tspan> {active_label}</text>''']
 
     for step in range(5):
         y = 160 - step * 22
